@@ -16,7 +16,7 @@ First let's take a look at the Petri net elements. A place is defined using the 
 ```
 Defining a transition is a more complicated matter as the transition definition also contains the relations between the transition and the connected places. Defining a transition starts with _<xtransition>_ tag where x corresponds with the appropriate distribution. For example in case of a transition with normal distribution firing delay the tag will be <normaltransition>. Currently the following transition types are supported: immediate, deterministic, exponential, normal and gamma which are created using `<immedtransition>`, `<dettransition>`, `<exptransition>`, `<normaltransition>` and `<gammatransition>` respectively. Depending on the type of the transition several different mandatory and optional properties must or can be given, but the unique name property is mandatory at every transition which is defined the same way as show at the definition of places. The relationships between transition and places can be defined as follows. Input places (arc going from place to transition) are defined with the `<inplace>`tag which has two additional child tags `<name>` which corresponds to an already existing place and an `<arc>` tag which denotes the arc weight (the given value must be a natural number). Defining an output place (arc going from transition to place) is done by the `<outplace>` tag. Output places have the same child nodes as input places. Finally inhibitor places can be given with the `<inhibitor>` tag which has the same child element as the previous two relationship types.
 
-Immediate transitions have two additional optional child elements: priority and weight denoted with `<priority>` and `<weight>` tags respectively. The priority tag determines the firing order in case of conflicting immediate transitions, the higher the value the higher the priority. The weight value is used to order firing weight to immediate transitions being in conflict in a marking. If these options are omitted the default value of 1 will be used. As an example let's loo at the _movetoserver_ immediate transition:
+Immediate transitions have two additional optional child elements: priority and weight denoted with `<priority>` and `<weight>` tags respectively. The priority tag determines the firing order in case of conflicting immediate transitions, the higher the value the higher the priority. The weight value is used to order firing weight to immediate transitions being in conflict in a marking. Both of these properties must have a positive real value. If these options are omitted the default value of 1 will be used. As an example let's loo at the _movetoserver_ immediate transition:
 ```
     <immedtransition>
         <name>movetoserver</name>
@@ -36,10 +36,10 @@ Immediate transitions have two additional optional child elements: priority and 
         <weight>1.0</weight>
     </immedtransition>
 ```
-Deterministic transitions have one child node: the delay which is given by the `<delay>` tag.
+Deterministic transitions have one child node: the delay which is given by the `<delay>` tag. The given delay has to be a positive real number.
 
-Exponentially distributed transitions can be defined using the `<exptransition>` tag. They have two sub-tags:
-`<delay>` and `<servertype>`. The first is mandatory and denotes the mean delay of the transition, while the second is optional and defines whether the firing rate depends on the enabling degree or not ('infinite' or 'exclusive' server approach, respectively). The following snippet defines the serve transition in our example:
+Exponentially distributed transitions have two sub-tags:
+`<delay>` and `<servertype>`. The first is mandatory and denotes the mean delay of the transition, while the second is optional and defines whether the firing rate depends on the enabling degree or not ('infinite' or 'exclusive' server approach, respectively). The following snippet defines the _servedemand_ in our example:
 ```
     <exptransition>
         <name>servedemand</name>
@@ -59,3 +59,8 @@ Exponentially distributed transitions can be defined using the `<exptransition>`
         </outplace>
     </exptransition>
 ```
+Normally distributed transitions have two sub-tags: `<mean>` and `<variance>`, these properties defines the two necessary parameters for a normal distribution. The value of mean have to be a non-negative real number while the variance must take on a positive real number. If these values are omitted then the standard normal distribution will be used. 
+
+Gamma distributed transitions have also two sub-tags: `<shape>` and `<rate>` which define the gamma distribution with the given shape and rate parameters. If omitted then the shape and rate parameters will use the default 1 value.
+
+TODO: MEMORY POLICIES
