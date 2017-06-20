@@ -20,4 +20,4 @@ Using one of the previously mentioned input modes the software simulates the beh
 
 As additional help the software comes with some example parameter file definitions which can be found in the models folder.
 
-If you have any questions about the software feel free to contact me at _molnar@inf.nyme.hu_
+If you have any questions about the software feel free to contact me at _molnar@inf.nyme.hu_.
