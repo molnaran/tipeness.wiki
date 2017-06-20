@@ -14,4 +14,4 @@ First let's take a look at the Petri net elements. A place is defined using the 
         <token>0</token>
     </place>
 ```
-   
+Defining a transition is a more complicated matter as the transition definition also contains the relations between the transition and the connected places. Defining a transition starts with _<xtransition>_ tag where x corresponds with the appropriate distribution. For example in case of a transition with normal distribution firing delay the tag will be <normaltransition>. Currently the following transition types are supported: immediate, deterministic, exponential, normal and gamma which are created using <immedtransition>, <dettransition>, <exptransition>, <normaltransition> and <gammatransition> respectively.
