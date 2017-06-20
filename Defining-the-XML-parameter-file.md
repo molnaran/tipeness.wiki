@@ -16,4 +16,23 @@ First let's take a look at the Petri net elements. A place is defined using the 
 ```
 Defining a transition is a more complicated matter as the transition definition also contains the relations between the transition and the connected places. Defining a transition starts with _<xtransition>_ tag where x corresponds with the appropriate distribution. For example in case of a transition with normal distribution firing delay the tag will be <normaltransition>. Currently the following transition types are supported: immediate, deterministic, exponential, normal and gamma which are created using `<immedtransition>`, `<dettransition>`, `<exptransition>`, `<normaltransition>` and `<gammatransition>` respectively. Depending on the type of the transition several different mandatory and optional properties must or can be given, but the unique name property is mandatory at every transition which is defined the same way as show at the definition of places. The relationships between transition and places can be defined as follows. Input places (arc going from place to transition) are defined with the `<inplace>`tag which has two additional child tags `<name>` which corresponds to an already existing place and an `<arc>` tag which denotes the arc weight (the given value must be a natural number). Defining an output place (arc going from transition to place) is done by the `<outplace>` tag. Output places have the same child nodes as input places. Finally inhibitor places can be given with the `<inhibitor>` tag which has the same child element as the previous two relationship types.
 
-Immediate transitions have two additional optional child elements: priority and weight denoted with `<priority>` and `<weight>` tags respectively. The priority tag determines the firing order in case of conflicting immediate transitions, the higher the value the higher the priority. Weight 
+Immediate transitions have two additional optional child elements: priority and weight denoted with `<priority>` and `<weight>` tags respectively. The priority tag determines the firing order in case of conflicting immediate transitions, the higher the value the higher the priority. The weight value is used to order firing weight to immediate transitions being in conflict in a marking. If these options are omitted the default value of 1 will be used. As an example let's loo at the _movetoserver_ immediate transition:
+```
+<immedtransition>
+        <name>movetoserver</name>
+        <inplace>
+            <name>serveridle</name>
+            <arc>1</arc>
+        </inplace>
+        <inplace>
+            <name>buffer</name>
+            <arc>1</arc>
+        </inplace>
+        <outplace>
+            <name>server</name>
+            <arc>1</arc>
+        </outplace>
+        <priority>1.0</priority>
+        <weight>1.0</weight>
+    </immedtransition>
+```
