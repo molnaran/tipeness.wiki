@@ -9,7 +9,7 @@ The parameter file contains a root tag called _<pertinet>_ and it is a mandatory
 First let's take a look at the Petri net elements. A place is defined using the _<place>_ tag. This node has one mandatory child node: the name of the place which has to be a unique name. The second, optional child element is the _<token>_ which represents the initial token number, if this element is omitted the default 0 value is used. Let's take the _buffer_ place in our example, it is defined as follows:
 
 ``` 
-<place>
+    <place>
         <name>buffer</name>
         <token>0</token>
     </place>
