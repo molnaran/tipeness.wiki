@@ -6,7 +6,7 @@ As the name suggests the parameter file is defined using XML. To best illustrate
 
 The parameter file contains a root tag called _<pertinet>_ and it is a mandatory tag. As child tags we can define the Petri net elements (places, transitions, the connections between them and the token numbers at each palce) and the simulation parameters.
 
-###Place
+### Place
 First let's take a look at the Petri net elements. A place is defined using the _<place>_ tag. This node has one mandatory child node: the name of the place which has to be a unique name. The second, optional child element is the _<token>_ which represents the initial token number, if this element is omitted the default 0 value is used. Let's take the _buffer_ place in our example, it is defined as follows:
 
 ``` 
@@ -15,7 +15,7 @@ First let's take a look at the Petri net elements. A place is defined using the 
         <token>0</token>
     </place>
 ```
-###Transitions
+### Transitions
 Defining a transition is a more complicated matter as the transition definition also contains the relations between the transition and the connected places. Defining a transition starts with _<xtransition>_ tag where x corresponds with the appropriate distribution. For example in case of a transition with normal distribution firing delay the tag will be <normaltransition>. Currently the following transition types are supported: immediate, deterministic, exponential, normal and gamma which are created using `<immedtransition>`, `<dettransition>`, `<exptransition>`, `<normaltransition>` and `<gammatransition>` respectively. Depending on the type of the transition several different mandatory and optional properties must or can be given, but the unique name property is mandatory at every transition which is defined the same way as show at the definition of places. The relationships between transition and places can be defined as follows. Input places (arc going from place to transition) are defined with the `<inplace>`tag which has two additional child tags `<name>` which corresponds to an already existing place and an `<arc>` tag which denotes the arc weight (the given value must be a natural number). Defining an output place (arc going from transition to place) is done by the `<outplace>` tag. Output places have the same child nodes as input places. Finally inhibitor places can be given with the `<inhibitor>` tag which has the same child element as the previous two relationship types.
 
 **Immediate transition**s have two additional optional child elements: priority and weight denoted with `<priority>` and `<weight>` tags respectively. The priority tag determines the firing order in case of conflicting immediate transitions, the higher the value the higher the priority. The weight value is used to order firing weight to immediate transitions being in conflict in a marking. Both of these properties must have a positive real value. If these options are omitted the default value of 1 will be used. As an example let's loo at the _movetoserver_ immediate transition:
