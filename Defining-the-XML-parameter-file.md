@@ -18,7 +18,7 @@ Defining a transition is a more complicated matter as the transition definition 
 
 Immediate transitions have two additional optional child elements: priority and weight denoted with `<priority>` and `<weight>` tags respectively. The priority tag determines the firing order in case of conflicting immediate transitions, the higher the value the higher the priority. The weight value is used to order firing weight to immediate transitions being in conflict in a marking. If these options are omitted the default value of 1 will be used. As an example let's loo at the _movetoserver_ immediate transition:
 ```
-<immedtransition>
+    <immedtransition>
         <name>movetoserver</name>
         <inplace>
             <name>serveridle</name>
@@ -35,4 +35,27 @@ Immediate transitions have two additional optional child elements: priority and 
         <priority>1.0</priority>
         <weight>1.0</weight>
     </immedtransition>
+```
+Deterministic transitions have one child node: the delay which is given by the `<delay>` tag.
+
+Exponentially distributed transitions can be defined using the `<exptransition>` tag. They have two sub-tags:
+`<delay>` and `<servertype>`. The first is mandatory and denotes the mean delay of the transition, while the second is optional and defines whether the firing rate depends on the enabling degree or not ('infinite' or 'exclusive' server approach, respectively). The following snippet defines the serve transition in our example:
+```
+    <exptransition>
+        <name>servedemand</name>
+        <servertype>infinite</servertype>
+        <delay>5.0</delay>
+        <inplace>
+            <name>server</name>
+            <arc>1</arc>
+        </inplace>
+        <outplace>
+            <name>serveridle</name>
+            <arc>1</arc>
+        </outplace>
+        <outplace>
+            <name>served</name>
+            <arc>1</arc>
+        </outplace>
+    </exptransition>
 ```
