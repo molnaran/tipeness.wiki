@@ -4,6 +4,8 @@ TiPeNeSS is a event-driven simulator which supports the simulation of timed Petr
 
 The input of the software (the Petri net and the simulation parameters) is defined either with the help of the graphical user interface which is a prerequisite for creating complex models, or in an XML file which allows us to generate results in batch mode.
 
+To use the GUI you only have to run the provided Tipeness.jar without additional parameters. However if you wish to use the software in batch mode you have to provide the name of the XML parameter file. For example you can use the following command in Windows: _java -jar Tipeness.jar [nameOfTheParameterfile].xml_
+
 The following guide helps with the definition of the XML input file:
 
 [Guide for defining the XML  parameter file](https://github.com/molnaran/tipeness/wiki/Defining-the-XML-parameter-file)
