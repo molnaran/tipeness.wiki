@@ -14,5 +14,5 @@ The next guide summarizes the design using the graphical user interface:
 
 Using one of the previously mentioned input modes the software simulates the behaviour of the defined Petri net while measuring the user defined significant model parameters. After reaching the user defined accuracy the simulation terminates and the results are collected in a result file. A sort summary concerning the result file can be found here:
 
-
+[Composition of the result file](https://github.com/molnaran/tipeness/wiki/Composition-of-the-result-file)
 
