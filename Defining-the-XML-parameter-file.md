@@ -68,3 +68,6 @@ Defining a transition is a more complicated matter as the transition definition 
 
 ## Defining the memory policies
 The memory policy option helps to finetune the behaviour of delayed transitions based on the current marking. It defines three different options:
+* Resampling: At each and every firing, all transitions of the TPN are discarded, and new values of timers will be generated (restart mechanism).
+* Enabling memory: At each firing, the timers of all transitions that are disabled are restarted, while the timers of transitions that are not disabled hold their present value (continue mechanism).
+* Age memory: At each firing, the timers of all transitions hold their present values (continue mechanism).
