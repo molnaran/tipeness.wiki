@@ -6,6 +6,7 @@ As the name suggests the parameter file is defined using XML. To best illustrate
 
 The parameter file contains a root tag called _<pertinet>_ and it is a mandatory tag. As child tags we can define the Petri net elements (places, transitions, the connections between them and the token numbers at each palce) and the simulation parameters.
 
+## Defining the Petri net
 ### Place
 First let's take a look at the Petri net elements. A place is defined using the _<place>_ tag. This node has one mandatory child node: the name of the place which has to be a unique name. The second, optional child element is the _<token>_ which represents the initial token number, if this element is omitted the default 0 value is used. Let's take the _buffer_ place in our example, it is defined as follows:
 
@@ -65,4 +66,5 @@ Defining a transition is a more complicated matter as the transition definition 
 
 **Gamma distributed transition**s have also two sub-tags: `<shape>` and `<rate>` which define the gamma distribution with the given shape and rate parameters. If omitted then the shape and rate parameters will use the default 1 value.
 
-TODO: MEMORY POLICIES
+## Defining the memory policies
+The memory policy option helps to finetune the behaviour of delayed transitions based on the current marking. It defines three different options:
