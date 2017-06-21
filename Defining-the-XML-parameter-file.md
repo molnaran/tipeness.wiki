@@ -78,7 +78,7 @@ To make even more detailed modelling possible memory policies can be defined for
 
 As you can see in the previous figure we have two transitions. For the sake of the example let's say that in case of _disablingaction_ firing we want to reset the timer of the _deterministicaction_ transition. The XML configuration for these transitions are as follows:
 ```
-<dettransition>
+    <dettransition>
         <name>deterministicaction</name>
         <outplace>
             <name>place1</name>
@@ -99,3 +99,9 @@ As you can see in the previous figure we have two transitions. For the sake of t
         <delay>1.0</delay>
     </exptransition>
 ```
+As you can see the `<memory>` tag is used to define one memory policy pair. The `<name>` sub-tag is used to reference an existing delayed transition (excluding exponentially distributed transitions). The `<policy>` sub-tag is used to define the desired memory policy.
+
+## Setting up the simulation
+Besides the Petri net the simulation configuration is also done in this parameter file. As starting point we define the `<system>` tag as the direct child tag of the `<petrinet>` tag. Depending on the chosen simulation method several simulation properties can be set, but first let's take a look at the common properties. (Note: All of the simulation configuration properties are child elements of the `<system>` tag.)
+
+The `<confidencelevel>` mandatory tag is surprisingly used to define the confidence level. The `<maxrelerror>` mandatory  element is used to define the desired maximal relative error which determines the accuracy of the estimates (the lower the value the higher the accuracy). `<outfilepath>` optional tag is used to define the path of the result file if omitted the result file name will be the same as the parameter file name with _txt_ extension, the path in turn will be set to the same folder as the run _Tipeness.jar_.
