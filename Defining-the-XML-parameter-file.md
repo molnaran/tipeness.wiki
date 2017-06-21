@@ -67,7 +67,9 @@ Defining a transition is a more complicated matter as the transition definition 
 **Gamma distributed transition**s have also two sub-tags: `<shape>` and `<rate>` which define the gamma distribution with the given shape and rate parameters. If omitted then the shape and rate parameters will use the default 1 value.
 
 ## Defining the memory policies
-The memory policy option helps to finetune the behaviour of delayed transitions based on the current marking. It defines three different options:
-* Resampling: At each and every firing, all transitions of the TPN are discarded, and new values of timers will be generated (restart mechanism).
-* Enabling memory: At each firing, the timers of all transitions that are disabled are restarted, while the timers of transitions that are not disabled hold their present value (continue mechanism).
-* Age memory: At each firing, the timers of all transitions hold their present values (continue mechanism).
+The memory policy option helps to fine tune the behaviour of delayed transitions based on the current marking. The property defines three basic options:
+* Resampling: At each and every firing, all transitions of the TPN are discarded, and new values of timers will be generated.
+* Enabling memory: At each firing, the timers of all transitions that are disabled are restarted, while the timers of transitions that are not disabled hold their present value.
+* Age memory: At each firing, the timers of all transitions hold their present values.
+
+To make even more detailed modelling possible memory policies can be defined for transition pairs instead of just single transitions. At every transition we can define a list with transition-memory policy pairs. If the transition in question fires, every transition in the list is treated as the memory policy pair dicatates. Let's have a look at an example:
