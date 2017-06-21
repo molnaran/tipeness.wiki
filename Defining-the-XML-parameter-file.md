@@ -110,3 +110,10 @@ In case of stability analysis and batch means method an additional element is re
 
 If the replication/deletion method is used the required element is the `<terminatingtime>` which determines the length of the replications.
 
+In case of the replication/deletion and batch means method we can specify "significant" and "listed" places. Significant places will be used in the measurement of estimation accuracy while the listed places will only be used in the estimation of the required parameters. To be more specific a place wrapped in `<avgtoken>` tag is a significant place where we estimate the average number of tokens when steady state simulation is run, and we measure the accuracy of the estimation.
+
+The `<token>` is a replication/deletion method only tag which specifies a significant place where we estimate the number of tokens at the and of a transient simulation run, and we measure the accuracy of the estimation.
+
+The `<difftoken>` is a batch means method only tag which specifies a significant place where we estimate the average difference of tokens between consecutive batches, and we measure the accuracy of the estimation.
+
+The "listed" places are defined analogously with the following tags: `<listavgtoken>`, `<listtoken>`, `<listdifftoken>`, the only difference is that at these places we don't measure the accuracy of the estimation.
