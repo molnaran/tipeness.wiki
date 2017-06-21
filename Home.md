@@ -2,6 +2,12 @@
 
 TiPeNeSS is a event-driven simulator which supports the simulation of timed Petri nets containing transitions with arbitrary chosen distribution of firing delays. The main purpose of the simulator is to model a system with arbitrary complexity in a TPN model, measuring the most important characteristics of it, and to support the system development process. In order to model complex processes precisely, memory policies are implemented for transition pairs.
 
+Currently, TiPeNeSS supports the following types of investigations:
+
+* Transient simulation (using the replication/deletion method)
+* Steady state simulation (using either the replication/deletion or the batch means method)
+* Stability analysis (using the stability analysis method)
+
 The input of the software (the Petri net and the simulation parameters) is defined either with the help of the graphical user interface which is a prerequisite for creating complex models, or in an XML file which allows us to generate results in batch mode.
 
 To use the GUI you only have to run the provided Tipeness.jar without additional parameters. However if you wish to use the software in batch mode you have to provide the name of the XML parameter file. For example you can use the following command in Windows: _java -jar Tipeness.jar [nameOfTheParameterfile].xml_
