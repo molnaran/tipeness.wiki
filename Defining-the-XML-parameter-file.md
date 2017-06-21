@@ -72,4 +72,4 @@ The memory policy option helps to fine tune the behaviour of delayed transitions
 * Enabling memory: At each firing, the timers of all transitions that are disabled are restarted, while the timers of transitions that are not disabled hold their present value.
 * Age memory: At each firing, the timers of all transitions hold their present values.
 
-To make even more detailed modelling possible memory policies can be defined for transition pairs instead of just single transitions. At every transition we can define a list with transition-memory policy pairs. If the transition in question fires, every transition in the list is treated as the memory policy pair dicatates. Let's have a look at an example:
+To make even more detailed modelling possible memory policies can be defined for transition pairs instead of just single transitions. At every transition we can define a list with transition-memory policy pairs. After the transition in question fires, every transition in the list is treated as defined in the appropriate. Let's have a look at an example:
