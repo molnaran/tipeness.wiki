@@ -72,4 +72,30 @@ The memory policy option helps to fine tune the behaviour of delayed transitions
 * Enabling memory: At each firing, the timers of all transitions that are disabled are restarted, while the timers of transitions that are not disabled hold their present value.
 * Age memory: At each firing, the timers of all transitions hold their present values.
 
-To make even more detailed modelling possible memory policies can be defined for transition pairs instead of just single transitions. At every transition we can define a list with transition-memory policy pairs. After the transition in question fires, every transition in the list is treated as defined in the appropriate. Let's have a look at an example:
+To make even more detailed modelling possible memory policies can be defined for transition pairs instead of just single transitions. At every transition we can define a list with transition-memory policy pairs. After the transition in question fires, every transition in the list is treated as defined in the appropriate. Let's have a look at an example.
+
+![Memory Policy Example](https://github.com/molnaran/tipeness/blob/master/docs/imgs/memorypolicyexample.PNG)
+
+As you can see in the previous figure we have two transitions. For the sake of the example let's say that in case of _disablingaction_ firing we want to reset the timer of the _deterministicaction_ transition. The XML configuration for these transitions are as follows:
+```
+<dettransition>
+        <name>deterministicaction</name>
+        <outplace>
+            <name>place1</name>
+            <arc>1</arc>
+        </outplace>
+        <delay>10.0</delay>
+    </dettransition>
+    <exptransition>
+        <name>disablingaction</name>
+        <memory>
+            <name>deterministicaction</name>
+            <policy>resampling</policy>
+        </memory>
+        <outplace>
+            <name>place0</name>
+            <arc>1</arc>
+        </outplace>
+        <delay>1.0</delay>
+    </exptransition>
+```
