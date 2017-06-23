@@ -22,7 +22,7 @@ The menubar at the top of the window provides two menus: _File_ and _Simulation_
       * A place appearing in the _Sign. Average Tokennumber_ is a significant place where we estimate the average number of tokens when steady state simulation is run, and we measure the accuracy of the estimation. This list appears both in the batch means and replication/deletion method selection.
       * The _Sign. Average Diff. Tokennumber_ is a batch means only list which specifies significant places where we estimate the average difference of tokens between consecutive batches, and we measure the accuracy of the estimation.
       * The _Sign. Tokennumber_ list only appears in the replication deletion method and it lists places where we estimate the number of tokens at the and of a transient simulation run, and we measure the accuracy of the estimation.
-
+   * All of the _Sign._ lists have "listed" alternatives (at the appropriate methods) which appear without the _Sign._ prefix (_Average Tokennumber_, _Average Diff. Tokennumber_, _Tokennumber_). The only difference is that at these "listed" places we don't measure the accuracy of the estimation.
 
 
 Just below the menu bar is the toolbar witch helps with the creation of the Petri net to be examined. The function buttons on the toolbar from left to right help with:
