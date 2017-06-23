@@ -7,7 +7,7 @@ When starting the software in GUI mode the following window greets the user.
 The menubar at the top of the window provides two submenus: _File_ and _Simulation_. The first is responsible for the basic operations: create a new model with the _new_ command, opening an existing model with the _open_ command, saving the current model with the _save_ command and finally exiting the program with the _exit_ command.
 
 Just bellow the menu bar is the toolbar witch helps with the creation of the desired Petri net. The function buttons on the toolbar from left to right help with:
-* ![Move burron img](https://github.com/molnaran/tipeness/blob/master/src/main/resources/img/move.gif){:height="36px"} selecting, moving elements and inserting breakpoints in edges
+* ![Move burron img](https://github.com/molnaran/tipeness/blob/master/src/main/resources/img/move.gif){:height="36px";} selecting, moving elements and inserting breakpoints in edges
 * ![place button](https://github.com/molnaran/tipeness/blob/master/src/main/resources/img/place.gif) creating places
 * ![immed button](https://github.com/molnaran/tipeness/blob/master/src/main/resources/img/immed_transition.gif) creating immediate transitions
 * ![exp button](https://github.com/molnaran/tipeness/blob/master/src/main/resources/img/exp_transition.gif) creating exponentially distributed transitions
