@@ -5,7 +5,9 @@ When starting the software in GUI mode the following window greets the user.
 ![Basic Gui](https://github.com/molnaran/tipeness/blob/master/docs/imgs/basic_gui.png)
 
 The menubar at the top of the window provides two menus: _File_ and _Simulation_. The first is responsible for the basic operations: create a new model with the _new_ command, opening an existing model with the _open_ command, saving the current model with the _save_ command and finally exiting the program with the _exit_ command. The second menu is responsible for the simulation process: the first submenu is called _simulation options_ which is used for configuring the simulation. After choosing this menu the following dialog window will appear:
+
 ![simulation options](https://github.com/molnaran/tipeness/blob/master/docs/imgs/simulation_options.png)
+
  The main configuration properties are:
 * Minimal sample size which is used to define a minimum number of required samples for the estimation of the significant parameters (obviously only natural numbers will be accepted)
 * Maximal relaive error is used to define the desired maximal relative error which determines the accuracy of the estimates (the lower the value the higher the accuracy).
