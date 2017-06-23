@@ -15,7 +15,7 @@ The menubar at the top of the window provides two menus: _File_ and _Simulation_
 * Warmup length is for defining the length of the warm-up period, the data gathered during this intervall will not be used in the estimation process.
 * Result file location uses a browse function to determine the path of the result file
 * At the top of the dialog window is a drop-down menu which is used for choosing the simulation method: stability analysis, batch means and replication/deletion method
-** Depending on the chosen method additional configuration becomes avialable 
+   * Depending on the chosen method additional configuration becomes avialable 
 
 
 
