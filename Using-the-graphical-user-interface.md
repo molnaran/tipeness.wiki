@@ -3,3 +3,5 @@ Using the graphical user interface is the recommended way of defining any advanc
 When starting the software in GUI mode the following window greets the user.
 
 ![Basic Gui](https://github.com/molnaran/tipeness/blob/master/docs/imgs/basic_gui.png)
+
+The menubar at the top of the window provides two submenus: _File_ and _Simulation_. The first is responsible for the basic operations: create a new model with the _new_ command, opening an existing model with the _open_ command, saving the current model with the _save_ command and finally exiting the program with the _exit_ command.
