@@ -60,7 +60,9 @@ The following figure shows the GUI with the serveridle place selected, at the ri
 
 The "Name" attribute defines the name of the place which is a unique name among the other Petri net elements. The initial token number property defines the token number of the place at the beginning of the simulation, the given value has to be a natural number.
 
-## Immediate transition properties
+##Transition properties
+
+### Immediate transition properties
 
 The following figure shows the GUI with the movetoserver immediate transition selected.
 
@@ -68,7 +70,7 @@ The following figure shows the GUI with the movetoserver immediate transition se
 
 The "Name" attribute is used to reference the transition so it must be a unique identifier among the other Petri net elements. The value of the "Prioririty" property determines the firing order in case of conflicting immediate transitions, the higher the value the higher the priority. The value of the "Weight" property is used to order firing weight to immediate transitions being in conflict in a marking. Both of these properties must have a positive real value. The "Enabling function" property is a complex property: it adds an additional condition to the enabling function. In the condition you can use numbers, relational operators (>, <, >=, <=, ==, !=) and you can reference to existing places in the Petri net with the name of the place surrounded by hashmark (#) signs (For example: #buffer#). During the simulation, at every condition evaluation the current token number of the place will be substituted.
 
-## Exponentially distributed transition properties
+### Exponentially distributed transition properties
 
 The following figure shows the GUI with the servedemand exponentially distributed transition selected.
 
@@ -76,14 +78,34 @@ The following figure shows the GUI with the servedemand exponentially distribute
 
 The "Name" property is defined the same way as described in the previous section. The "Delay" attribute determines the mean of the desired exponential distribution. Obviously this value has to be a positive real number. When defining an exponentially distributed transition you can set the servertype which defines whether the firing rate depends on the enabling degree or not ('infinite' or 'exclusive' server approach, respectively). This is done by the drop down menu where two previously mentioned options are presented.
 
-## Deterministic transition properties
+### Deterministic transition properties
 
 The "Name" property is defined as above, and the "Delay" determines the constant delay used by the transition. This value is obviously a positive real number.
-## Deterministic transition properties
-## Normally distributed transition properties
+
+### Normally distributed transition properties
 
 The "Name" property is defined as above, the "Mean" and "Variance" attributes are used to describe the desired normal distribution's mean and variance. The value of mean have to be a non-negative real number while the variance must take on a positive real number.
 
-## Gamma distributed transition properties
+### Gamma distributed transition properties
 
 The "Name" property is defined as previously, in this case however we use the "Shape" and "Rate" properties which define the gamma distribution with the given shape and rate parameters. 
+
+## Defining the memory policies
+
+The memory policy option helps to fine tune the behaviour of delayed transitions based on the current marking. The property defines three basic options:
+* Resampling: At each and every firing, all transitions of the TPN are discarded, and new values of timers will be generated.
+* Enabling memory: At each firing, the timers of all transitions that are disabled are restarted, while the timers of transitions that are not disabled hold their present value.
+* Age memory: At each firing, the timers of all transitions hold their present values.
+
+To make even more detailed modelling possible memory policies can be defined for transition pairs instead of just single transitions. At every transition we can define a list with transition-memory policy pairs. After the transition in question fires, every transition in the list is treated as defined in the appropriate.
+
+Defining transition pairs can be done at each transition type by first clicking on the Edit button in the properties panel. The appearing dialog widow looks as shown below:
+
+![Edit memory policy](https://github.com/molnaran/tipeness/blob/master/docs/imgs/editmemorypolicy.png)
+
+The left list is showing the transitions which are manually assigned a memory policy option, the right list contains the remaining transitions. You can simply move transitions from one list to the other with the "<<Add" and "Remove>>" buttons. If you don't manage a transition's memory policy the default Enabling memory option will be used. Consequently if you move a transition to the right list, then the default value will be set.
+After clicking "Accept" the property panel will list the transitions from the dialog's left list as you can see in the figure below.
+
+![Change memory policy](https://github.com/molnaran/tipeness/blob/master/docs/imgs/changemomorypolicy.png)
+
+By clicking on the transition in the list, an additional drop-down list will appear where you can choose the desired memory policy option for the that transition.
