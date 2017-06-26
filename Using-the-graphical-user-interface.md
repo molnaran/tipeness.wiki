@@ -74,4 +74,4 @@ The following figure shows the GUI with the servedemand exponentially distribute
 
 ![Exponential Trans Properties](https://github.com/molnaran/tipeness/blob/master/docs/imgs/expTransPropertien.png)
 
-The "Name" property is defined the same way as described in the previous section. The "Delay" attribute determines the mean of the desired exponential distribution. Obviously this value has to be a positive real number.
+The "Name" property is defined the same way as described in the previous section. The "Delay" attribute determines the mean of the desired exponential distribution. Obviously this value has to be a positive real number. When defining an exponentially distributed transition you can set the servertype which defines whether the firing rate depends on the enabling degree or not ('infinite' or 'exclusive' server approach, respectively). This is done by the drop down menu where two previously mentioned options are presented.
