@@ -51,8 +51,13 @@ By clicking the corresponding modebutton, the selected mode's functionality will
 Using the right click in any mode results in a popup menu which currently supports one command: the deletion. You can delete all of the above mentioned elements by right clicking and choosing the delete option. In the case of the edges right clicking on the breakpoints is used for removing the breakpoint, while clicking anywhere else on the edge is used for deleting the edge.
 
 # Properties sidebar
-At the right side of the GUI is the properties sidebar which is used for listing and changing the selected element's properties. Selecting elements is done by the "move" mode. The structure of the sidebar changes depending on the selected element's type.
+At the right side of the GUI is the properties sidebar which is used for listing and changing the selected element's properties. Selecting elements is done by the "move" mode. The structure of the sidebar changes depending on the selected element's type. Most properties appear in tabular format in which the left column represents the name of the property while the right column is for the corresponding values. Values can be changed by clicking in the value cell and typing in the desired value. By clicking out or by pressing enter the changed value's validity is checked first, if it is not valid the previous value will be saved, if however the given value is valid the new value will be saved.
 
 ## Place properties
 The following figure shows the GUI with the serveridle place selected, at the right side you can see the current properties of the selected place.
+
 ![Place properties](https://github.com/molnaran/tipeness/blob/master/docs/imgs/placePropertien.png)
+
+The "Name" attribute defines the name of the place which is a unique name among the other Petri net elements. The initial token number property defines the token number of the place at the beginning of the simulation, the given value has to be a natural number.
+
+## Immediate transition properties
