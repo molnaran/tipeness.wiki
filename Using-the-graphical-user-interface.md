@@ -21,7 +21,9 @@ If you choose the **stability analysis** or **batch means method** a **batch len
 
 However if you choose the **replication/deletion method** instead of the batch length the **terminating time** option will appear which determines the length of the replications.
 
-In case of the **replication/deletion and batch means method** we can specify **"significant" and "listed" places** this is done by the appearing lists. To change between the list you only have to click on the desired tab. Significant places will be used in the measurement of estimation accuracy while the listed places will only be used in the estimation of the required parameters. To add places to the chosen list you only have to select from the available places and press the add button. To remove from selected list you only have to chose the places to be removed and press the remove button. 
+In case of the **replication/deletion and batch means method** we can specify **"significant" and "listed" places** this is done by the appearing lists. To change between the list you only have to click on the desired tab. Significant places will be used in the measurement of estimation accuracy while the listed places will only be used in the estimation of the required parameters. To add places to the chosen list you only have to select from the available places and press the add button. To remove from selected list you only have to chose the places to be removed and press the remove button. The following figure shows the Simulation option dialog window.
+
+![Simulation options](https://github.com/molnaran/tipeness/blob/master/docs/imgs/simulation_options.png)
 
 A place appearing in the _**Sign. Average Tokennumber**_ is a significant place where we estimate the average number of tokens when steady state simulation is run, and we measure the accuracy of the estimation. This list appears both in the batch means and replication/deletion method selection.
 
