@@ -68,3 +68,10 @@ The following figure shows the GUI with the movetoserver immediate transition se
 
 The "Name" attribute is used to reference the transition so it must be a unique identifier among the other Petri net elements. The value of the "Prioririty" property determines the firing order in case of conflicting immediate transitions, the higher the value the higher the priority. The value of the "Weight" property is used to order firing weight to immediate transitions being in conflict in a marking. Both of these properties must have a positive real value. The "Enabling function" property is a complex property: it adds an additional condition to the enabling function. In the condition you can use numbers, relational operators (>, <, >=, <=, ==, !=) and you can reference to existing places in the Petri net with the name of the place surrounded by hashmark (#) signs (For example: #buffer#). During the simulation, at every condition evaluation the current token number of the place will be substituted.
 
+## Exponentially distributed transition properties
+
+The following figure shows the GUI with the servedemand exponentially distributed transition selected.
+
+![Exponential Trans Properties](https://github.com/molnaran/tipeness/blob/master/docs/imgs/expTransPropertien.png)
+
+The "Name" property is defined the same way as described in the previous section. The "Delay" attribute determines the mean of the desired exponential distribution. Obviously this value has to be a positive real number.
