@@ -60,7 +60,7 @@ The following figure shows the GUI with the serveridle place selected, at the ri
 
 The "Name" attribute defines the name of the place which is a unique name among the other Petri net elements. The initial token number property defines the token number of the place at the beginning of the simulation, the given value has to be a natural number.
 
-##Transition properties
+## Transition properties
 
 ### Immediate transition properties
 
