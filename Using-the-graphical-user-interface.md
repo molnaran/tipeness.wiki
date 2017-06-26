@@ -75,3 +75,15 @@ The following figure shows the GUI with the servedemand exponentially distribute
 ![Exponential Trans Properties](https://github.com/molnaran/tipeness/blob/master/docs/imgs/expTransPropertien.png)
 
 The "Name" property is defined the same way as described in the previous section. The "Delay" attribute determines the mean of the desired exponential distribution. Obviously this value has to be a positive real number. When defining an exponentially distributed transition you can set the servertype which defines whether the firing rate depends on the enabling degree or not ('infinite' or 'exclusive' server approach, respectively). This is done by the drop down menu where two previously mentioned options are presented.
+
+## Deterministic transition properties
+
+The "Name" property is defined as above, and the "Delay" determines the constant delay used by the transition. This value is obviously a positive real number.
+## Deterministic transition properties
+## Normally distributed transition properties
+
+The "Name" property is defined as above, the "Mean" and "Variance" attributes are used to describe the desired normal distribution's mean and variance. The value of mean have to be a non-negative real number while the variance must take on a positive real number.
+
+## Gamma distributed transition properties
+
+The "Name" property is defined as previously, in this case however we use the "Shape" and "Rate" properties which define the gamma distribution with the given shape and rate parameters. 
