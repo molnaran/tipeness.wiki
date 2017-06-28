@@ -2,55 +2,10 @@ The result of a simulation is recorded in a text file at the given location in t
 
 The result file consists of two main parts: The textual description of the examined Petri net and the simulation parameters with the calculated results.
 
-The Petri net description looks something like this:
+The Petri net description lists first the places with all of their properties, afther that the transitions will follow with all of their properties depending on their subtype. The memory policy pairs are only listed if the pair isn't using the default _enabling memory_ option.
 
-`PETRI NET:`
-`Places:`
-`Placename: server`
-`Tokennumber: 0`
-`---------------------------------`
-`Placename: buffer`
-`Tokennumber: 0`
-`---------------------------------`
-`Placename: serveridle`
-`Tokennumber: 1`
-`---------------------------------`
-`Placename: served`
-`Tokennumber: 0`
-`---------------------------------`
+The simulation parameters part lists all of the simulation parameters depending on the simulation method type. The significant and listed places are written independently. (For detailed description of listed and significant places see: [XML parameter file](https://github.com/molnaran/tipeness/wiki/Defining-the-XML-parameter-file) or [Graphical user interface](https://github.com/molnaran/tipeness/wiki/Using-the-graphical-user-interface))
 
-`Transitions:`
+For example a simulation parameter section describing the M/M/1 queue (using the Kendall notation) looks like this: 
 
-`Transition name: movetoserver`
-`Transition type: ImmediateTransition`
-`Input places:`
-`buffer, 1`
-`serveridle, 1`
-`Inhibitor places:`
-`Output places:`
-`server, 1`
-`Used memory policies after firing:`
-`Priority: 1.0`
-`Weight: 1.0`
-`---------------------------------`
-
-`Transition name: servedemand`
-`Transition type: ExponentialTransition`
-`Input places:`
-`server, 1`
-`Inhibitor places:`
-`Output places:`
-`served, 1`
-`serveridle, 1`
-`Used memory policies after firing:`
-`Servertype: exclusive`
-`---------------------------------------------`
-`Transition name: arrive`
-`Transition type: ExponentialTransition`
-`Input places:`
-`Inhibitor places:`
-`Output places:`
-`buffer, 1`
-`Used memory policies after firing:`
-`Servertype: exclusive`
-`---------------------------------------------`
+![MM1results](https://github.com/molnaran/tipeness/blob/master/docs/imgs/mm1resultsimulaitonparams.PNG)
