@@ -9,7 +9,9 @@ The Petri net description looks something like this:
 `Places:`
 
 `Placename: server`
+
 `Tokennumber: 0`
+
 `---------------------------------`
 `Placename: buffer`
 `Tokennumber: 0`
