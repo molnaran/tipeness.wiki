@@ -56,5 +56,3 @@ buffer, 1
 Used memory policies after firing:
 Servertype: exclusive
 ---------------------------------------------
-
-***
