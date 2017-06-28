@@ -5,13 +5,9 @@ The result file consists of two main parts: The textual description of the exami
 The Petri net description looks something like this:
 
 `PETRI NET:`
-
 `Places:`
-
 `Placename: server`
-
 `Tokennumber: 0`
-
 `---------------------------------`
 `Placename: buffer`
 `Tokennumber: 0`
