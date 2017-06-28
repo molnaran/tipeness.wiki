@@ -4,55 +4,57 @@ The result file consists of two main parts: The textual description of the exami
 
 The Petri net description looks something like this:
 
-`PETRI NET:`
+PETRI NET:
 
-`Places:`
+Places:
 
-`Placename: server`
-`Tokennumber: 0`
-`---------------------------------`
-`Placename: buffer`
-`Tokennumber: 0`
-`---------------------------------`
-`Placename: serveridle`
-`Tokennumber: 1`
-`---------------------------------`
-`Placename: served`
-`Tokennumber: 0`
-`---------------------------------`
+Placename: server
+Tokennumber: 0
+---------------------------------
+Placename: buffer
+Tokennumber: 0
+---------------------------------
+Placename: serveridle
+Tokennumber: 1
+---------------------------------
+Placename: served
+Tokennumber: 0
+---------------------------------
 
-`Transitions:`
+Transitions:
 
-`Transition name: movetoserver`
-`Transition type: ImmediateTransition`
-`Input places:`
-`buffer, 1`
-`serveridle, 1`
-`Inhibitor places:`
-`Output places:`
-`server, 1`
-`Used memory policies after firing:`
-`Priority: 1.0`
-`Weight: 1.0`
-`---------------------------------`
+Transition name: movetoserver
+Transition type: ImmediateTransition
+Input places:
+buffer, 1
+serveridle, 1
+Inhibitor places:
+Output places:
+server, 1
+Used memory policies after firing:
+Priority: 1.0
+Weight: 1.0
+---------------------------------
 
-`Transition name: servedemand`
-`Transition type: ExponentialTransition`
-`Input places:`
-`server, 1`
-`Inhibitor places:`
-`Output places:`
-`served, 1`
-`serveridle, 1`
-`Used memory policies after firing:`
-`Servertype: exclusive`
-`---------------------------------------------`
-`Transition name: arrive`
-`Transition type: ExponentialTransition`
-`Input places:`
-`Inhibitor places:`
-`Output places:`
-`buffer, 1`
-`Used memory policies after firing:`
-`Servertype: exclusive`
-`---------------------------------------------`
+Transition name: servedemand
+Transition type: ExponentialTransition
+Input places:
+server, 1
+Inhibitor places:
+Output places:
+served, 1
+serveridle, 1
+Used memory policies after firing:
+Servertype: exclusive
+---------------------------------------------
+Transition name: arrive
+Transition type: ExponentialTransition
+Input places:
+Inhibitor places:
+Output places:
+buffer, 1
+Used memory policies after firing:
+Servertype: exclusive
+---------------------------------------------
+
+***
