@@ -37,28 +37,28 @@ The second option in the simulation menu is the simulate command which is used t
 # Toolbar
 
 Just below the menu bar is the toolbar witch helps with the creation of the Petri net to be examined. The function buttons on the toolbar from left to right help with:
-* selecting, moving elements and inserting breakpoints in edges
-* creating places
-* creating immediate transitions
-* creating exponentially distributed transitions
-* creating normally distributed transitions
-* creating gamma distributed transitions
-* creating input/output edges (depending the starting element)
-* creating inhibitor edges (is only successfull if starting from a place)
+* selecting, **moving** elements and inserting breakpoints in edges
+* creating **places**
+* creating **immediate transitions**
+* creating **exponentially distributed transitions**
+* creating **normally distributed transitions**
+* creating **gamma distributed transitions**
+* creating **input/output edges** (depending the starting element)
+* creating **inhibitor edges** (is only successfull if starting from a place)
 
 By clicking the corresponding modebutton, the selected mode's functionality will become usable, while the functionality of the other modes with will become disabled.
 
-Using the right click in any mode results in a popup menu which currently supports one command: the deletion. You can delete all of the above mentioned elements by right clicking and choosing the delete option. In the case of the edges right clicking on the breakpoints is used for removing the breakpoint, while clicking anywhere else on the edge is used for deleting the edge.
+Using the **right click** in any mode results in a popup menu which currently supports one command: the **deletion**. You can delete all of the above mentioned elements by right clicking and choosing the delete option. In the case of the edges right clicking on the breakpoints is used for removing the breakpoint, while clicking anywhere else on the edge is used for deleting the edge.
 
 # Properties sidebar
-At the right side of the GUI is the properties sidebar which is used for listing and changing the selected element's properties. Selecting elements is done by the "move" mode. The structure of the sidebar changes depending on the selected element's type. Most properties appear in tabular format in which the left column represents the name of the property while the right column is for the corresponding values. Values can be changed by clicking in the value cell and typing in the desired value. By clicking out or by pressing enter the changed value's validity is checked first, if it is not valid the previous value will be saved, if however the given value is valid the new value will be saved.
+At the right side of the GUI is the properties sidebar which is used for listing and changing the selected element's properties. **Selecting elements is done by the "move" mode**. The structure of the sidebar changes depending on the selected element's type. Most properties appear in tabular format in which the left column represents the name of the property while the right column is for the corresponding values. Values can be changed by clicking in the value cell and typing in the desired value. By clicking out or by pressing enter the changed value's validity is checked first, if it is not valid the previous value will be saved, if however the given value is valid the new value will be saved.
 
 ## Place properties
 The following figure shows the GUI with the serveridle place selected, at the right side you can see the current properties of the selected place.
 
 ![Place properties](https://github.com/molnaran/tipeness/blob/master/docs/imgs/placeProperties.png)
 
-The "Name" attribute defines the name of the place which is a unique name among the other Petri net elements. The initial token number property defines the token number of the place at the beginning of the simulation, the given value has to be a natural number.
+The "Name" attribute defines the **name** of the place which is a unique name among the other Petri net elements. The **initial token number** property defines the token number of the place at the beginning of the simulation, the given value has to be a natural number.
 
 ## Transition properties
 
@@ -68,7 +68,7 @@ The following figure shows the GUI with the movetoserver immediate transition se
 
 ![Immediate transition properties](https://github.com/molnaran/tipeness/blob/master/docs/imgs/immedTransProperties.png)
 
-The "Name" attribute is used to reference the transition so it must be a unique identifier among the other Petri net elements. The value of the "Prioririty" property determines the firing order in case of conflicting immediate transitions, the higher the value the higher the priority. The value of the "Weight" property is used to order firing weight to immediate transitions being in conflict in a marking. Both of these properties must have a positive real value. The "Enabling function" property is a complex property: it adds an additional condition to the enabling function. In the condition you can use numbers, relational operators (>, <, >=, <=, ==, !=) and you can reference to existing places in the Petri net with the name of the place surrounded by hashmark (#) signs (For example: #buffer#). During the simulation, at every condition evaluation the current token number of the place will be substituted.
+The **"Name"** attribute is used to reference the transition so it must be a unique identifier among the other Petri net elements. The value of the **"Prioririty"** property determines the firing order in case of conflicting immediate transitions, the higher the value the higher the priority. The value of the **"Weight"** property is used to order firing weight to immediate transitions being in conflict in a marking. Both of these properties must have a positive real value. The **"Enabling function"** property is a complex property: it adds an additional condition to the enabling function. In the condition you can use numbers, relational operators (>, <, >=, <=, ==, !=) and you can reference to existing places in the Petri net with the name of the place surrounded by hashmark (#) signs (For example: #buffer#). During the simulation, at every condition evaluation the current token number of the place will be substituted.
 
 ### Exponentially distributed transition properties
 
@@ -76,30 +76,30 @@ The following figure shows the GUI with the servedemand exponentially distribute
 
 ![Exponential Trans Properties](https://github.com/molnaran/tipeness/blob/master/docs/imgs/expTransPropertien.png)
 
-The "Name" property is defined the same way as described in the previous section. The "Delay" attribute determines the mean of the desired exponential distribution. Obviously this value has to be a positive real number. When defining an exponentially distributed transition you can set the servertype which defines whether the firing rate depends on the enabling degree or not ('infinite' or 'exclusive' server approach, respectively). This is done by the drop down menu where two previously mentioned options are presented.
+The **"Name"** property is defined the same way as described in the previous section. The **"Delay"** attribute determines the mean of the desired exponential distribution. Obviously this value has to be a positive real number. When defining an exponentially distributed transition you can set the **servertype **which defines whether the firing rate depends on the enabling degree or not ('infinite' or 'exclusive' server approach, respectively). This is done by the drop down menu where two previously mentioned options are presented.
 
 ### Deterministic transition properties
 
-The "Name" property is defined as above, and the "Delay" determines the constant delay used by the transition. This value is obviously a positive real number.
+The **"Name"** property is defined as above, and the **"Delay"** determines the constant delay used by the transition. This value is obviously a positive real number.
 
 ### Normally distributed transition properties
 
-The "Name" property is defined as above, the "Mean" and "Variance" attributes are used to describe the desired normal distribution's mean and variance. The value of mean have to be a non-negative real number while the variance must take on a positive real number.
+The **"Name"** property is defined as above, the **"Mean"** and **"Variance"** attributes are used to describe the desired normal distribution's mean and variance. The value of mean have to be a non-negative real number while the variance must take on a positive real number.
 
 ### Gamma distributed transition properties
 
-The "Name" property is defined as previously, in this case however we use the "Shape" and "Rate" properties which define the gamma distribution with the given shape and rate parameters. 
+The **"Name"** property is defined as previously, in this case however we use the **"Shape"** and **"Rate"** properties which define the gamma distribution with the given shape and rate parameters. 
 
 ## Defining the memory policies
 
 The memory policy option helps to fine tune the behaviour of delayed transitions based on the current marking. The property defines three basic options:
-* Resampling: At each and every firing, all transitions of the TPN are discarded, and new values of timers will be generated.
-* Enabling memory: At each firing, the timers of all transitions that are disabled are restarted, while the timers of transitions that are not disabled hold their present value.
-* Age memory: At each firing, the timers of all transitions hold their present values.
+* **Resampling**: At each and every firing, all transitions of the TPN are discarded, and new values of timers will be generated.
+* **Enabling memory**: At each firing, the timers of all transitions that are disabled are restarted, while the timers of transitions that are not disabled hold their present value.
+* **Age memory**: At each firing, the timers of all transitions hold their present values.
 
 To make even more detailed modelling possible memory policies can be defined for transition pairs instead of just single transitions. At every transition we can define a list with transition-memory policy pairs. After the transition in question fires, every transition in the list is treated as defined in the appropriate.
 
-Defining transition pairs can be done at each transition type by first clicking on the Edit button in the properties panel. The appearing dialog widow looks as shown below:
+**Defining transition pairs** can be done at each transition type by first clicking on the Edit button in the properties panel. The appearing dialog widow looks as shown below:
 
 ![Edit memory policy](https://github.com/molnaran/tipeness/blob/master/docs/imgs/editmemorypolicy.png)
 
