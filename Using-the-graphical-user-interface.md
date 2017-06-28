@@ -48,6 +48,8 @@ Just below the menu bar is the toolbar witch helps with the creation of the Petr
 
 By clicking the corresponding modebutton, the selected mode's functionality will become usable, while the functionality of the other modes with will become disabled.
 
+Creating places and transition is done by choosing the appropriate mode button, and simply clicking at the desired location on the canvas. Edges are created by clicking on the starting node first and then clicking on the ending node one time. Note that only valid edges are created.
+
 Using the **right click** in any mode results in a popup menu which currently supports one command: the **deletion**. You can delete all of the above mentioned elements by right clicking and choosing the delete option. In the case of the edges right clicking on the breakpoints is used for removing the breakpoint, while clicking anywhere else on the edge is used for deleting the edge.
 
 # Properties sidebar
@@ -109,3 +111,7 @@ After clicking "Accept" the property panel will list the transitions from the di
 ![Change memory policy](https://github.com/molnaran/tipeness/blob/master/docs/imgs/changemomorypolicy.png)
 
 By clicking on the transition in the list, an additional drop-down list will appear where you can choose the desired memory policy option for the that transition.
+
+## Edge properties
+
+Regardless of the edge type only one attribute is listed when selecting edges: the edge weight. The given edge weight is a naturan number.
