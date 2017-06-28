@@ -114,4 +114,4 @@ By clicking on the transition in the list, an additional drop-down list will app
 
 ## Edge properties
 
-Regardless of the edge type only one attribute is listed when selecting edges: the edge weight. The given edge weight is a naturan number.
+Regardless of the edge type only one attribute is listed when selecting edges: the **edge weight**. The given edge weight is a naturan number.
