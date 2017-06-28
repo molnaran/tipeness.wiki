@@ -34,7 +34,6 @@ server, 1
 Used memory policies after firing:
 Priority: 1.0
 Weight: 1.0
----------------------------------
 
 Transition name: servedemand
 Transition type: ExponentialTransition
@@ -46,7 +45,6 @@ served, 1
 serveridle, 1
 Used memory policies after firing:
 Servertype: exclusive
----------------------------------------------
 Transition name: arrive
 Transition type: ExponentialTransition
 Input places:
@@ -55,4 +53,3 @@ Output places:
 buffer, 1
 Used memory policies after firing:
 Servertype: exclusive
----------------------------------------------
